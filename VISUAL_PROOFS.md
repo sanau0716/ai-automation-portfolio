@@ -104,7 +104,22 @@ This page collects visual evidence for the portfolio's four featured systems. It
 
 [Open the Zero-Leak Executive Guardrail case study](projects/zero-leak-executive-guardrail)
 
-## 7. Additional visual evidence
+## 7. Portfolio & Mainstream Job Listings Tracker
+
+![Portfolio & Mainstream Job Listings Tracker architecture and technology stack](projects/portfolio-job-listings-tracker/assets/workflow-overview.svg)
+
+**What this proves:** A single 21-node workflow fans out across 8 parallel discovery streams (`7` zero-cost direct REST/RSS job APIs + `1` fault-tolerant Serper search branch bundling 13+ mainstream/niche boards into 4 site-scoped queries), canonicalizes URLs, scores candidate-stack and Philippines/Worldwide geo-fit (`0–100`) deterministically in JavaScript with `0` LLM tokens, enforces `rowNotExists(job_key)` deduplication in a 14-column n8n Data Table (`Portfolio_Job_Listings`), routes each net-new listing to the best-matching resume variant in Google Sheets, and sends an XSS-escaped HTML email digest via SMTP.
+
+**Recorded evidence (November 23–30, 2026):**
+- `7 / 7` passing execution records (`0` errors): manual runs `#1447`, `#1448`, `#1459` (Nov 23) and automated 12-hour trigger runs `#1546`, `#1755`, `#1927`, `#2381` (through Nov 30).
+- `238` deduplicated job listings persisted in `Portfolio_Job_Listings` across `12+` distinct boards (`OnlineJobs.ph`, `Working Nomads`, `Remotive`, `n8n Community`, `Indeed`, `We Work Remotely`, `LinkedIn`, `RemoteOK`, `Wellfound`, `Jobicy`, etc.).
+- Graceful quota degradation configured via `onError: continueRegularOutput` on `Search Mainstream Boards (Serper)` plus `if (j.error) continue` in `Normalize & Score Portfolio Fit`.
+
+**Boundary:** Personal job-discovery workflow on the developer's self-hosted n8n instance; queries publicly indexed search snippets/feeds only and never auto-submits job applications.
+
+[Open the Job Listings Tracker case study](projects/portfolio-job-listings-tracker) · [High-res Retina PNG](projects/portfolio-job-listings-tracker/assets/architecture-showcase.png)
+
+## 8. Additional visual evidence
 
 ### Historical Business Opportunity Finder output
 

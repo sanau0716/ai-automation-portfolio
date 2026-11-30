@@ -1,0 +1,402 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+  <title id="title">Portfolio &amp; Mainstream Job Listings Tracker — Architecture &amp; Technology Stack</title>
+  <desc id="desc">21-node n8n workflow orchestrating 8 parallel job discovery streams across 7 free REST/RSS feeds and 4 grouped Serper Google Search queries (18+ boards), deterministic JavaScript fit scoring (0 to 100) with Philippines/Worldwide geo-filtering, n8n Data Table deduplication, automated resume-variant routing to Google Sheets, and HTML SMTP email digests.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050d1a"/>
+      <stop offset="52%" stop-color="#0b172c"/>
+      <stop offset="100%" stop-color="#111833"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="0.22" cy="0.18" r="0.45">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowViolet" cx="0.82" cy="0.25" r="0.48">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowEmerald" cx="0.72" cy="0.78" r="0.42">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#ffffff" stroke-opacity="0.028" stroke-width="1"/>
+    </pattern>
+
+    <linearGradient id="cyanViolet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="emeraldCyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="coralAmber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff6d5a"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arrCoral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#ff6d5a"/>
+    </marker>
+
+    <filter id="cardShadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#020617" flood-opacity="0.45"/>
+    </filter>
+
+    <style>
+      .eyebrow { font: 700 11px 'Segoe UI', Arial, sans-serif; letter-spacing: 1.25px; fill: #38bdf8; }
+      .eyebrow-em { font: 700 10.8px 'Segoe UI', Arial, sans-serif; letter-spacing: 1.2px; fill: #34d399; }
+      .eyebrow-vi { font: 700 10.8px 'Segoe UI', Arial, sans-serif; letter-spacing: 1.2px; fill: #c4b5fd; }
+      .eyebrow-co { font: 700 10.8px 'Segoe UI', Arial, sans-serif; letter-spacing: 1.2px; fill: #fda4af; }
+      .eyebrow-am { font: 700 10.8px 'Segoe UI', Arial, sans-serif; letter-spacing: 1.2px; fill: #fcd34d; }
+      .title { font: 800 35px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .subtitle { font: 400 15px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .stage-hdr { font: 700 11px 'Segoe UI', Arial, sans-serif; letter-spacing: 1.3px; fill: #cbd5e1; }
+      .card-title { font: 700 16.5px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .card-title-sm { font: 700 14.5px 'Segoe UI', Arial, sans-serif; fill: #f1f5f9; }
+      .body { font: 400 13px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .body-bold { font: 600 12.5px 'Segoe UI', Arial, sans-serif; fill: #e2e8f0; }
+      .muted { font: 400 11.3px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .mono { font: 600 11.2px Consolas, 'Courier New', monospace; fill: #7dd3fc; }
+      .mono-em { font: 600 11.2px Consolas, 'Courier New', monospace; fill: #6ee7b7; }
+      .mono-vi { font: 600 11px Consolas, 'Courier New', monospace; fill: #ddd6fe; }
+      .mono-am { font: 600 11px Consolas, 'Courier New', monospace; fill: #fde68a; }
+      .pill-txt { font: 700 11.5px 'Segoe UI', Arial, sans-serif; letter-spacing: 0.9px; fill: #f1f5f9; }
+      .chip-txt { font: 600 12px 'Segoe UI', Arial, sans-serif; fill: #e2e8f0; }
+      .chip-sub { font: 500 10.5px Consolas, 'Courier New', monospace; fill: #94a3b8; }
+      .kpi-num { font: 800 28px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .kpi-lbl { font: 600 11.5px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .wire-cyan { fill: none; stroke: #38bdf8; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-em { fill: none; stroke: #34d399; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-vi { fill: none; stroke: #a78bfa; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-co { fill: none; stroke: #ff6d5a; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <!-- Canvas & Ambient Lighting -->
+  <rect width="1600" height="1120" rx="26" fill="url(#bg)"/>
+  <rect width="1600" height="1120" rx="26" fill="url(#grid)"/>
+  <rect width="1600" height="1120" rx="26" fill="url(#glowCyan)"/>
+  <rect width="1600" height="1120" rx="26" fill="url(#glowViolet)"/>
+  <rect width="1600" height="1120" rx="26" fill="url(#glowEmerald)"/>
+  <rect x="1" y="1" width="1598" height="1118" rx="25" fill="none" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Top Accent Line -->
+  <rect x="48" y="28" width="1504" height="3" rx="1.5" fill="url(#cyanViolet)" opacity="0.85"/>
+
+  <!-- Header -->
+  <circle cx="58" cy="58" r="5" fill="#ff6d5a"/>
+  <text x="72" y="62" class="eyebrow">N8N WORKFLOW ENGINEERING · MULTI-SOURCE AGGREGATION &amp; DETERMINISTIC SCORING</text>
+  <text x="48" y="106" class="title">Portfolio &amp; Mainstream Job Listings Tracker</text>
+  <text x="48" y="134" class="subtitle">8-branch parallel discovery across 18+ remote &amp; mainstream boards · 0–100 deterministic stack scoring · PH/Global geo-filtering · Data Table &amp; Sheets sync</text>
+
+  <!-- Header Right Badges -->
+  <g filter="url(#cardShadow)">
+    <rect x="1236" y="48" width="316" height="38" rx="19" fill="#0f213a" stroke="#38bdf8" stroke-width="1.3"/>
+    <text x="1394" y="71" text-anchor="middle" class="pill-txt">21 NODES · ACTIVE · EVERY 12 HOURS</text>
+
+    <rect x="1236" y="96" width="316" height="38" rx="19" fill="#0d2829" stroke="#34d399" stroke-width="1.3"/>
+    <text x="1394" y="119" text-anchor="middle" class="pill-txt">0 AI TOKENS · 4 SERPER CREDITS / RUN</text>
+  </g>
+
+  <!-- Stage Column Banners (y=164) -->
+  <rect x="48" y="162" width="216" height="28" rx="8" fill="#0f1d33" stroke="#1e3a5f"/>
+  <text x="156" y="180" text-anchor="middle" class="stage-hdr">01 · TRIGGERS &amp; CONTEXT</text>
+
+  <rect x="304" y="162" width="424" height="28" rx="8" fill="#0f1d33" stroke="#1e3a5f"/>
+  <text x="516" y="180" text-anchor="middle" class="stage-hdr">02 · 8-BRANCH PARALLEL INGESTION (18+ BOARDS)</text>
+
+  <rect x="768" y="162" width="392" height="28" rx="8" fill="#0f1d33" stroke="#1e3a5f"/>
+  <text x="964" y="180" text-anchor="middle" class="stage-hdr">03 · MERGE, CANONICALIZE &amp; FIT RUBRIC</text>
+
+  <rect x="1200" y="162" width="352" height="28" rx="8" fill="#0f1d33" stroke="#1e3a5f"/>
+  <text x="1376" y="180" text-anchor="middle" class="stage-hdr">04 · DEDUPLICATE, PERSIST &amp; DELIVER</text>
+
+  <!-- ==================== CONNECTOR WIRES ==================== -->
+  <!-- Triggers -> Prepare Run Context -->
+  <path d="M 156 320 L 156 364" class="wire-co" marker-end="url(#arrCoral)"/>
+  <path d="M 156 566 L 156 520" class="wire-cyan" marker-end="url(#arrCyan)"/>
+
+  <!-- Prepare Run Context -> Fan-out Spine (x=284) -> Direct APIs (y=360) & Serper (y=685) -->
+  <path d="M 264 442 L 284 442 L 284 360 L 302 360" class="wire-em" marker-end="url(#arrEmerald)"/>
+  <path d="M 284 442 L 284 685 L 302 685" class="wire-vi" marker-end="url(#arrViolet)"/>
+
+  <!-- Direct APIs & Serper -> Fan-in Spine (x=748) -> Merge All Sources (y=252) -->
+  <path d="M 728 360 L 748 360 L 748 252 L 766 252" class="wire-em" marker-end="url(#arrEmerald)"/>
+  <path d="M 728 685 L 748 685 L 748 264 L 766 264" class="wire-vi" marker-end="url(#arrViolet)"/>
+
+  <!-- Merge All Sources -> Normalize & Score -->
+  <path d="M 964 300 L 964 334" class="wire-cyan" marker-end="url(#arrCyan)"/>
+
+  <!-- Normalize & Score -> Check New Job Listings -->
+  <path d="M 1160 560 L 1180 560 L 1180 258 L 1198 258" class="wire-cyan" marker-end="url(#arrCyan)"/>
+
+  <!-- Check New Job Listings -> 3 Parallel Sinks (Down to Data Table + Right-rail bus to Sheets & Digest) -->
+  <path d="M 1376 314 L 1376 350" class="wire-em" marker-end="url(#arrEmerald)"/>
+  <path d="M 1552 260 L 1574 260 L 1574 590 L 1556 590" class="wire-em" marker-end="url(#arrEmerald)"/>
+  <path d="M 1574 590 L 1574 764 L 1556 764" class="wire-em" marker-end="url(#arrEmerald)"/>
+
+  <!-- ==================== COLUMN 1: TRIGGERS & CONTEXT ==================== -->
+  <g filter="url(#cardShadow)">
+    <!-- Schedule Trigger -->
+    <rect x="48" y="206" width="216" height="114" rx="14" fill="#161f36" stroke="#ff6d5a" stroke-width="1.5"/>
+    <text x="66" y="232" class="eyebrow-co">CRON SCHEDULE</text>
+    <text x="66" y="256" class="card-title-sm">Every 12 Hours</text>
+    <text x="66" y="279" class="mono">hoursInterval: 12 (:05)</text>
+    <text x="66" y="301" class="muted">2 automated sweeps / day</text>
+
+    <!-- Prepare Run Context -->
+    <rect x="48" y="368" width="216" height="148" rx="14" fill="#10243d" stroke="#38bdf8" stroke-width="1.6"/>
+    <text x="66" y="394" class="eyebrow">ORCHESTRATOR</text>
+    <text x="66" y="420" class="card-title">Prepare Run Context</text>
+    <text x="66" y="444" class="body">Initializes execution window</text>
+    <text x="66" y="464" class="body">&amp; triggers 8 parallel streams</text>
+    <rect x="66" y="480" width="180" height="24" rx="6" fill="#0b192c" stroke="#1e3a5f"/>
+    <text x="156" y="496" text-anchor="middle" class="mono">n8n-nodes-base.set</text>
+
+    <!-- Manual Trigger -->
+    <rect x="48" y="570" width="216" height="104" rx="14" fill="#141e33" stroke="#64748b" stroke-width="1.3"/>
+    <text x="66" y="596" class="eyebrow">ON-DEMAND</text>
+    <text x="66" y="620" class="card-title-sm">Run Manually</text>
+    <text x="66" y="643" class="muted">Ad-hoc execution trigger</text>
+    <text x="66" y="660" class="mono">manualTrigger</text>
+
+    <!-- Cost & Quota Callout Box -->
+    <rect x="48" y="698" width="216" height="136" rx="14" fill="#0d2427" stroke="#34d399" stroke-width="1.3"/>
+    <text x="66" y="724" class="eyebrow-em">COST EFFICIENCY</text>
+    <text x="66" y="748" class="body-bold">Zero LLM Token Spend</text>
+    <text x="66" y="770" class="muted">• 7 branches = 100% Free</text>
+    <text x="66" y="790" class="muted">• 1 branch = 4 Serper credits</text>
+    <text x="66" y="810" class="mono-em">~240 credits/mo (~10 mos free)</text>
+  </g>
+
+  <!-- ==================== COLUMN 2: 8-BRANCH INGESTION ==================== -->
+  <g filter="url(#cardShadow)">
+    <!-- Panel A: 7 Direct Free APIs & RSS -->
+    <rect x="304" y="206" width="424" height="314" rx="16" fill="#0e2238" stroke="#34d399" stroke-width="1.6"/>
+    <text x="326" y="234" class="eyebrow-em">BRANCHES 1–7 · DIRECT APIS &amp; RSS FEEDS (0 CREDITS)</text>
+    <text x="326" y="258" class="card-title">7 Zero-Cost Structured Job Feeds</text>
+
+    <!-- Mini Feed Cards Grid (2 cols x 4 rows) -->
+    <!-- Row 1 -->
+    <rect x="324" y="274" width="186" height="48" rx="9" fill="#091728" stroke="#1e3a5f"/>
+    <text x="338" y="294" class="chip-txt">1. n8n Community</text>
+    <text x="338" y="311" class="chip-sub">Discourse /c/jobs.json</text>
+
+    <rect x="522" y="274" width="186" height="48" rx="9" fill="#091728" stroke="#1e3a5f"/>
+    <text x="536" y="294" class="chip-txt">2. Remotive</text>
+    <text x="536" y="311" class="chip-sub">REST /api/remote-jobs</text>
+
+    <!-- Row 2 -->
+    <rect x="324" y="332" width="186" height="48" rx="9" fill="#091728" stroke="#1e3a5f"/>
+    <text x="338" y="352" class="chip-txt">3. We Work Remotely</text>
+    <text x="338" y="369" class="chip-sub">XML RSS /remote-jobs.rss</text>
+
+    <rect x="522" y="332" width="186" height="48" rx="9" fill="#091728" stroke="#1e3a5f"/>
+    <text x="536" y="352" class="chip-txt">4. RemoteOK</text>
+    <text x="536" y="369" class="chip-sub">REST JSON /api</text>
+
+    <!-- Row 3 -->
+    <rect x="324" y="390" width="186" height="48" rx="9" fill="#091728" stroke="#1e3a5f"/>
+    <text x="338" y="410" class="chip-txt">5. Jobicy (n8n Tag)</text>
+    <text x="338" y="427" class="chip-sub">API v2 ?tag=n8n&amp;count=50</text>
+
+    <rect x="522" y="390" width="186" height="48" rx="9" fill="#091728" stroke="#1e3a5f"/>
+    <text x="536" y="410" class="chip-txt">6. Jobicy (Automation)</text>
+    <text x="536" y="427" class="chip-sub">API v2 ?tag=automation</text>
+
+    <!-- Row 4 -->
+    <rect x="324" y="448" width="384" height="52" rx="9" fill="#091728" stroke="#1e3a5f"/>
+    <text x="338" y="469" class="chip-txt">7. Himalayas Remote Jobs API</text>
+    <text x="338" y="487" class="chip-sub">himalayas.app/jobs/api?limit=50 · salary &amp; geo metadata</text>
+
+    <!-- Panel B: Branch 8 Serper Search Engine -->
+    <rect x="304" y="540" width="424" height="294" rx="16" fill="#171938" stroke="#a78bfa" stroke-width="1.6"/>
+    <text x="326" y="568" class="eyebrow-vi">BRANCH 8 · MAINSTREAM WEB SEARCH (4 CREDITS / RUN)</text>
+    <text x="326" y="592" class="card-title">Build Queries → Serper Google Search API</text>
+    <text x="326" y="613" class="muted">Packs 13+ boards into 4 Boolean site: queries (tbs: qdr:w, num: 10)</text>
+
+    <rect x="324" y="626" width="384" height="34" rx="7" fill="#0e1026" stroke="#312e81"/>
+    <text x="336" y="648" class="body-bold">Q1 · Mainstream:</text>
+    <text x="448" y="648" class="mono-vi">LinkedIn Jobs · Indeed · PH Indeed</text>
+
+    <rect x="324" y="666" width="384" height="34" rx="7" fill="#0e1026" stroke="#312e81"/>
+    <text x="336" y="688" class="body-bold">Q2 · PH &amp; Startups:</text>
+    <text x="462" y="688" class="mono-vi">OnlineJobs.ph · Dynamite Jobs</text>
+
+    <rect x="324" y="706" width="384" height="34" rx="7" fill="#0e1026" stroke="#312e81"/>
+    <text x="336" y="728" class="body-bold">Q3 · Curated:</text>
+    <text x="424" y="728" class="mono-vi">PowerToFly · RemoteHub · Crossover · Muse</text>
+
+    <rect x="324" y="746" width="384" height="34" rx="7" fill="#0e1026" stroke="#312e81"/>
+    <text x="336" y="768" class="body-bold">Q4 · Nomad:</text>
+    <text x="418" y="768" class="mono-vi">Wellfound · Working Nomads · Outsourcely</text>
+
+    <!-- Fault Tolerance Strip -->
+    <rect x="324" y="790" width="384" height="30" rx="7" fill="#231942" stroke="#8b5cf6"/>
+    <text x="516" y="810" text-anchor="middle" class="mono-am">⚡ onError: continueRegularOutput (Graceful Quota Fallback)</text>
+  </g>
+
+  <!-- ==================== COLUMN 3: MERGE & DETERMINISTIC SCORING ==================== -->
+  <g filter="url(#cardShadow)">
+    <!-- Merge All Sources -->
+    <rect x="768" y="206" width="392" height="92" rx="14" fill="#10253e" stroke="#38bdf8" stroke-width="1.6"/>
+    <text x="790" y="232" class="eyebrow">8-INPUT STREAM AGGREGATOR</text>
+    <text x="790" y="256" class="card-title">Merge All Sources</text>
+    <text x="790" y="279" class="muted">Unifies API JSON, RSS items &amp; Serper organic results (numberInputs: 8)</text>
+
+    <!-- Normalize & Score Portfolio Fit -->
+    <rect x="768" y="338" width="392" height="496" rx="16" fill="#0f2138" stroke="#38bdf8" stroke-width="1.7"/>
+    <text x="790" y="366" class="eyebrow">DETERMINISTIC JS SCORING ENGINE (CODE NODE)</text>
+    <text x="790" y="392" class="card-title">Normalize &amp; Score Portfolio Fit (0–100)</text>
+
+    <!-- Sub-block 1: Sanitization & Canonical URL -->
+    <rect x="788" y="408" width="352" height="72" rx="10" fill="#091526" stroke="#1e3a5f"/>
+    <text x="804" y="430" class="body-bold">1. HTML Strip &amp; URL Canonicalization</text>
+    <text x="804" y="450" class="muted">Strips tags/entities &amp; removes utm_*, ref, trk, trackingId</text>
+    <text x="804" y="468" class="mono">In-batch Set() dedupe before DB lookup</text>
+
+    <!-- Sub-block 2: Weighted Skill Taxonomy -->
+    <rect x="788" y="492" width="352" height="156" rx="10" fill="#091526" stroke="#1e3a5f"/>
+    <text x="804" y="514" class="body-bold">2. Multi-Tier Portfolio Skill Rubric</text>
+    <text x="804" y="537" class="mono-em">Core (+20..+30):</text>
+    <text x="912" y="537" class="muted">n8n (+30), AI Agent (+25), AI Auto (+25)</text>
+    <text x="804" y="559" class="mono">Specialty (+10..+15):</text>
+    <text x="938" y="559" class="muted">Voice AI/Retell, Chatbot, Shopify, Make</text>
+    <text x="804" y="581" class="mono-vi">Stack (+5..+8):</text>
+    <text x="905" y="581" class="muted">Groq/OpenRouter, Claude, OpenAI, Python,</text>
+    <text x="804" y="600" class="muted">LangChain, Supabase/Postgres, Webhooks/REST, JS/TS</text>
+    <text x="804" y="622" class="mono-am">Title Match Bonus: +15 pts</text>
+    <text x="980" y="622" class="muted">| Boilerplate Penalty: -45</text>
+
+    <!-- Sub-block 3: Geo-Eligibility Filter -->
+    <rect x="788" y="660" width="352" height="104" rx="10" fill="#091526" stroke="#1e3a5f"/>
+    <text x="804" y="682" class="body-bold">3. PH / APAC / Worldwide Eligibility Engine</text>
+    <text x="804" y="704" class="mono-em">+15 pts:</text>
+    <text x="862" y="704" class="muted">Worldwide · Global · Philippines · APAC · Manila</text>
+    <text x="804" y="725" class="mono-am">-35 pts:</text>
+    <text x="862" y="725" class="muted">US-only · UK-only · EU-only · Canada-only locks</text>
+    <text x="804" y="746" class="muted">Flags geo_eligible boolean &amp; sorts eligible matches first</text>
+
+    <!-- Sub-block 4: Threshold Gate -->
+    <rect x="788" y="776" width="352" height="42" rx="9" fill="#0d2b2e" stroke="#34d399"/>
+    <text x="964" y="802" text-anchor="middle" class="mono-em">Gate: Core/Specialty Hit + Score &gt;= 25 (Top 50)</text>
+  </g>
+
+  <!-- ==================== COLUMN 4: DEDUPE, PERSIST & DELIVER ==================== -->
+  <g filter="url(#cardShadow)">
+    <!-- Check New Job Listings -->
+    <rect x="1200" y="206" width="352" height="108" rx="14" fill="#0e2a38" stroke="#34d399" stroke-width="1.7"/>
+    <text x="1220" y="232" class="eyebrow-em">IDEMPOTENT DEDUPLICATION GATE</text>
+    <text x="1220" y="256" class="card-title">Check New Job Listings</text>
+    <text x="1220" y="278" class="mono-em">Data Table · rowNotExists(job_key)</text>
+    <text x="1220" y="298" class="muted">Halts seen URLs; passes only net-new listings</text>
+
+    <!-- Sink 1: Save to Data Table -->
+    <rect x="1200" y="354" width="352" height="132" rx="14" fill="#10233a" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="1220" y="380" class="eyebrow">RELATIONAL STATE LEDGER</text>
+    <text x="1220" y="404" class="card-title-sm">Save New Jobs to Data Table</text>
+    <text x="1220" y="426" class="mono">Table: Portfolio_Job_Listings (14 cols)</text>
+    <text x="1220" y="448" class="muted">Upserts job_key, source, fit_score, geo_eligible,</text>
+    <text x="1220" y="468" class="muted">matched_skills, salary, snippet &amp; found_at ISO</text>
+
+    <!-- Sink 2: Map + Google Sheets Tracker -->
+    <rect x="1200" y="508" width="352" height="164" rx="14" fill="#102634" stroke="#34d399" stroke-width="1.5"/>
+    <text x="1220" y="534" class="eyebrow-em">RESUME ROUTER &amp; LIVE TRACKER</text>
+    <text x="1220" y="558" class="card-title-sm">Map Job → Append to Google Sheet</text>
+    <text x="1220" y="580" class="body">Assigns Priority (1-Top Match / 2-Check / 4-Skip)</text>
+    <text x="1220" y="601" class="body">&amp; auto-selects best-fit Resume Variant:</text>
+    <text x="1220" y="623" class="mono-em">• n8n &amp; AI Agent   • Full-Stack &amp; Shopify</text>
+    <text x="1220" y="643" class="mono-em">• GTM Automation   • Master Resume</text>
+    <text x="1220" y="660" class="muted">11-column Google Sheets OAuth2 append</text>
+
+    <!-- Sink 3: Build + Send HTML Email Digest -->
+    <rect x="1200" y="694" width="352" height="140" rx="14" fill="#191c3b" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="1220" y="720" class="eyebrow-vi">EXECUTIVE INBOX ALERT</text>
+    <text x="1220" y="744" class="card-title-sm">Build &amp; Send Job Alert Digest</text>
+    <text x="1220" y="766" class="body">XSS-escaped HTML table grouped into:</text>
+    <text x="1220" y="787" class="mono-vi">1) PH / Worldwide Eligible  2) Other Regions</text>
+    <text x="1220" y="810" class="muted">Dispatched via Purelymail SMTP only on new hits</text>
+  </g>
+
+  <!-- ==================== BOTTOM BAR: TECH STACK & VERIFIED TELEMETRY ==================== -->
+  <g filter="url(#cardShadow)">
+    <!-- Left Card: Technology & Protocol Stack -->
+    <rect x="48" y="864" width="944" height="196" rx="16" fill="#0c1b30" stroke="#38bdf8" stroke-width="1.4"/>
+    <text x="72" y="894" class="eyebrow">TECHNOLOGY &amp; INTEGRATION STACK</text>
+
+    <!-- Tech Stack Pills Row 1 -->
+    <rect x="72" y="912" width="208" height="54" rx="10" fill="#132642" stroke="#ff6d5a" stroke-width="1.2"/>
+    <text x="90" y="934" class="body-bold">n8n Orchestration (v1)</text>
+    <text x="90" y="953" class="muted">21 nodes · 8-way fan-out/in</text>
+
+    <rect x="296" y="912" width="214" height="54" rx="10" fill="#132642" stroke="#fbbf24" stroke-width="1.2"/>
+    <text x="314" y="934" class="body-bold">JavaScript ES6+ Engine</text>
+    <text x="314" y="953" class="muted">3 Code nodes · Regex rubric</text>
+
+    <rect x="526" y="912" width="214" height="54" rx="10" fill="#132642" stroke="#38bdf8" stroke-width="1.2"/>
+    <text x="544" y="934" class="body-bold">n8n Data Tables</text>
+    <text x="544" y="953" class="muted">14-col deduplication store</text>
+
+    <rect x="756" y="912" width="212" height="54" rx="10" fill="#132642" stroke="#a78bfa" stroke-width="1.2"/>
+    <text x="774" y="934" class="body-bold">Serper.dev Search API</text>
+    <text x="774" y="953" class="muted">Site-scoped Google index</text>
+
+    <!-- Tech Stack Pills Row 2 -->
+    <rect x="72" y="982" width="208" height="54" rx="10" fill="#132642" stroke="#34d399" stroke-width="1.2"/>
+    <text x="90" y="1004" class="body-bold">REST JSON &amp; XML RSS</text>
+    <text x="90" y="1023" class="muted">7 public remote job APIs</text>
+
+    <rect x="296" y="982" width="214" height="54" rx="10" fill="#132642" stroke="#34d399" stroke-width="1.2"/>
+    <text x="314" y="1004" class="body-bold">Google Sheets API v4</text>
+    <text x="314" y="1023" class="muted">OAuth2 11-col live tracker</text>
+
+    <rect x="526" y="982" width="214" height="54" rx="10" fill="#132642" stroke="#38bdf8" stroke-width="1.2"/>
+    <text x="544" y="1004" class="body-bold">Purelymail SMTP</text>
+    <text x="544" y="1023" class="muted">HTML digest alerts on hits</text>
+
+    <rect x="756" y="982" width="212" height="54" rx="10" fill="#132642" stroke="#64748b" stroke-width="1.2"/>
+    <text x="774" y="1004" class="body-bold">Fault-Tolerant Guards</text>
+    <text x="774" y="1023" class="muted">Quota fallback + URL dedupe</text>
+
+    <!-- Right Card: Live Verification Snapshot -->
+    <rect x="1016" y="864" width="536" height="196" rx="16" fill="#0d2438" stroke="#34d399" stroke-width="1.5"/>
+    <text x="1042" y="894" class="eyebrow-em">VERIFIED EXECUTION SNAPSHOT · NOV 23–30, 2026</text>
+
+    <!-- 4 KPI Boxes -->
+    <rect x="1042" y="912" width="234" height="62" rx="10" fill="#081726" stroke="#1e3a5f"/>
+    <text x="1058" y="950" class="kpi-num">7 / 7</text>
+    <text x="1138" y="940" class="kpi-lbl">Passing Runs</text>
+    <text x="1138" y="957" class="muted">0 errors recorded</text>
+
+    <rect x="1292" y="912" width="236" height="62" rx="10" fill="#081726" stroke="#1e3a5f"/>
+    <text x="1308" y="950" class="kpi-num">238</text>
+    <text x="1378" y="940" class="kpi-lbl">Unique Roles</text>
+    <text x="1378" y="957" class="muted">deduped in Data Table</text>
+
+    <rect x="1042" y="986" width="234" height="54" rx="10" fill="#081726" stroke="#1e3a5f"/>
+    <text x="1058" y="1021" class="kpi-num">12+</text>
+    <text x="1128" y="1012" class="kpi-lbl">Active Boards</text>
+    <text x="1128" y="1028" class="muted">matched in live history</text>
+
+    <rect x="1292" y="986" width="236" height="54" rx="10" fill="#081726" stroke="#1e3a5f"/>
+    <text x="1308" y="1021" class="kpi-num">$0</text>
+    <text x="1360" y="1012" class="kpi-lbl">LLM Token Cost</text>
+    <text x="1360" y="1028" class="muted">100% deterministic JS</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="48" y="1092" class="muted">Engineered architecture map derived from connected n8n workflow metadata (ID: Oap0mrahoMWyDCtN). Not a raw n8n editor screenshot.</text>
+  <text x="1552" y="1092" text-anchor="end" class="muted">AwtomateAI · AI Automation Engineering Portfolio · Sanitized template under workflow/</text>
+</svg>

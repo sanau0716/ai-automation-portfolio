@@ -19,9 +19,9 @@ I design and build AI-powered business systems that connect language models, wor
 
 | Evidence snapshot | Verified position |
 |---|---|
-| Featured systems | 6 documented end-to-end systems (including the 5-workflow Zero-Leak Executive Guardrail Suite added Nov 24, 2026 and the 8-workflow SaaS CRM Suite added Nov 23, 2026) |
-| Execution history | **92 successful records** across 4 core workflows (Nov 1–21, 2026) + **17 passing runs** across SaaS CRM Suite (Nov 23) + **18 verified E2E scenarios** across Zero-Leak Executive Guardrail Suite (Nov 24) |
-| Workflow inventory | 36 workflows audited on November 20, 2026; expanded to 54 workflows by November 24, 2026 |
+| Featured systems | 7 documented end-to-end systems (including the 21-node Portfolio & Mainstream Job Listings Tracker added Nov 30, 2026, the 5-workflow Zero-Leak Executive Guardrail Suite added Nov 24, 2026, and the 8-workflow SaaS CRM Suite added Nov 23, 2026) |
+| Execution history | **92 successful records** across 4 core workflows (Nov 1–21, 2026) + **17 passing runs** across SaaS CRM Suite (Nov 23) + **18 verified E2E scenarios** across Zero-Leak Suite (Nov 24) + **7/7 passing runs & 238 deduplicated listings** in Job Listings Tracker (Nov 23–30) |
+| Workflow inventory | 36 workflows audited on November 20, 2026; expanded to 60 workflows by November 30, 2026 |
 | Inventory state | 12 active · 24 inactive at the Nov 20 audit (+8 SaaS CRM workflows active Nov 23, +5 Zero-Leak workflows active Nov 24) |
 | Engineering focus | AI orchestration, workflow design, API integration, business rules, persistence, and reliability |
 
@@ -113,6 +113,19 @@ A 5-workflow (`118`-node) failure-resilient inquiry and approval suite engineere
 **Stage:** Active on the developer's self-hosted n8n instance using synthetic prospect records and developer-controlled SMTP/Slack sinks; not a paid-client deployment.
 
 [Technical case study](projects/zero-leak-executive-guardrail) · [Animated architecture visual](projects/zero-leak-executive-guardrail/assets/AwtomateAI_Zero_Leak_Visual.gif)
+
+### 7. [Portfolio & Mainstream Job Listings Tracker](projects/portfolio-job-listings-tracker)
+
+**Multi-source aggregation · Deterministic scoring · Zero-LLM-token automation**
+
+An active 21-node remote job discovery and scoring pipeline running every 12 hours across **8 parallel ingestion branches** (`7` free direct JSON/RSS APIs—n8n Community, Remotive, We Work Remotely, RemoteOK, Jobicy, Himalayas—plus `1` grouped Serper Google Search branch covering LinkedIn, Indeed, OnlineJobs.ph, Dynamite Jobs, Wellfound, Working Nomads, and 7+ curated boards in just `4` queries/run). Listings are stripped of tracking parameters, scored `0–100` in deterministic ES6+ JavaScript against core n8n/AI/Voice/API skills with Philippines/Worldwide geo-eligibility filtering, deduplicated via `rowNotExists` in a 14-column n8n Data Table (`Portfolio_Job_Listings`), mapped to a recommended resume variant in Google Sheets, and delivered in an XSS-escaped HTML SMTP digest.
+
+- **7 / 7 passing execution records (`0` errors)** from November 23–30, 2026 (`3` manual verification runs + `4` scheduled 12-hour runs) and **238 deduplicated job listings** persisted across `12+` distinct boards.
+- **0 AI/LLM tokens consumed**; fault-tolerant `onError: continueRegularOutput` ensures the 7 free API/RSS streams continue uninterrupted if Serper starter credits reach `0`.
+
+**Stage:** Active personal job-intelligence workflow on the developer's self-hosted n8n instance; does not auto-submit applications or scrape behind login walls.
+
+[Technical case study](projects/portfolio-job-listings-tracker) · [Architecture & tech visual (SVG)](projects/portfolio-job-listings-tracker/assets/workflow-overview.svg) · [High-res showcase (PNG)](projects/portfolio-job-listings-tracker/assets/architecture-showcase.png)
 
 ---
 
