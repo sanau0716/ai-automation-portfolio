@@ -78,6 +78,18 @@ A 5-workflow (`118`-node) revenue protection and executive approval suite built 
 
 **Stage and limits:** Active on the developer's self-hosted n8n instance with synthetic test records and developer-controlled notification sinks; not a paid-client deployment. Shared error handler `00` was verified via manual run `#1686`.
 
+### 7. Portfolio & Mainstream Job Listings Tracker
+
+[**Technical case study**](projects/portfolio-job-listings-tracker) · [**Architecture & tech visual (SVG)**](projects/portfolio-job-listings-tracker/assets/workflow-overview.svg) · [**High-res showcase (PNG)**](projects/portfolio-job-listings-tracker/assets/architecture-showcase.png)
+
+An active 21-node multi-source remote job discovery and scoring pipeline running every 12 hours across 8 parallel ingestion streams (`7` free direct JSON/RSS APIs—n8n Community, Remotive, We Work Remotely, RemoteOK, Jobicy `n8n` & `automation`, Himalayas—plus `1` grouped Serper Google Search branch covering LinkedIn, Indeed, OnlineJobs.ph, Dynamite Jobs, Wellfound, Working Nomads, and 7+ curated boards in 4 site-scoped Boolean queries). Strips HTML and tracking query params (`utm_*`, `ref`, `trk`), evaluates deterministic `0–100` portfolio fit scores and Philippines/Worldwide geo-eligibility at `0` LLM token cost, enforces idempotency via `rowNotExists` in a 14-column n8n Data Table (`Portfolio_Job_Listings`), assigns a recommended resume variant in Google Sheets, and sends an XSS-escaped HTML SMTP digest.
+
+**Stack:** n8n · JavaScript (ES6+ Code Nodes) · n8n Data Tables · REST JSON & XML RSS APIs · Serper.dev Search API · Google Sheets OAuth2 · Purelymail SMTP.
+
+**Evidence snapshot (November 23–30, 2026):** Active 21-node workflow recorded `7 / 7` successful runs (`0` errors: `#1447`, `#1448`, `#1459` manual runs on Nov 23 + `#1546`, `#1755`, `#1927`, `#2381` scheduled 12-hour runs through Nov 30) and persisted **238 deduplicated job listings** across `12+` distinct boards. `Search Mainstream Boards (Serper)` uses `onError: continueRegularOutput` so all 7 free feeds continue uninterrupted if Serper credits reach `0`.
+
+**Stage and limits:** Operational personal job-discovery pipeline on the developer's self-hosted n8n instance; does not auto-submit applications or scrape behind login walls. Supersedes the earlier inactive JobSpy/Airtable prototype under [`autonomous-job-sourcing`](projects/autonomous-job-sourcing) for live job tracking.
+
 ---
 
 ## Leads, sales, and business research

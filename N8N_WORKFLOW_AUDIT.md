@@ -176,4 +176,16 @@ On November 24, 2026, five new isolated workflows (`118` total nodes, all `activ
 
 Sanitized exports and the full E2E verification ledger live under [projects/zero-leak-executive-guardrail](projects/zero-leak-executive-guardrail).
 
+---
+
+## Focused addition — November 30, 2026 (Portfolio & Mainstream Job Listings Tracker)
+
+On November 30, 2026, the active **Portfolio & Mainstream Job Listings Tracker** (`Oap0mrahoMWyDCtN`, created Nov 23, 2026) was audited against its 14-column n8n Data Table (`Portfolio_Job_Listings` / `MvDJBoceQAwAEGB7`) and added to the public portfolio:
+
+| Workflow | Nodes | Nov 23–30 verification evidence | Key boundary |
+|---|---:|---|---|
+| Portfolio & Mainstream Job Listings Tracker (`Oap0mrahoMWyDCtN`) | 21 | `7 / 7` passing executions (`#1447`, `#1448`, `#1459` manual + `#1546`, `#1755`, `#1927`, `#2381` 12h scheduled); `238` deduplicated rows persisted across `12+` job boards; `0` LLM tokens (`4` Serper credits/run with `continueRegularOutput` fallback) | Active personal job-discovery pipeline; published graph and current draft have identical 21-node topology and logic (minor UI default-key serialization diff only); does not auto-submit applications |
+
+Sanitized workflow JSON, scoring rubric documentation, and SVG/PNG architecture visuals live under [projects/portfolio-job-listings-tracker](projects/portfolio-job-listings-tracker).
+
 [← Portfolio home](README.md) · [Visual proof gallery](VISUAL_PROOFS.md)
