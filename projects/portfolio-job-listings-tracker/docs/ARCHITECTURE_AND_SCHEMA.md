@@ -2,13 +2,13 @@
 
 [← Back to Project Overview](../README.md) · [Sanitized Workflow JSON](../workflow/portfolio-mainstream-job-listings-tracker.json)
 
-## 1. End-to-End Node Inventory (21 Nodes)
+## 1. End-to-End Node Inventory (25 Nodes)
 
 | Stage | Node Name | Type | Purpose & Engineering Design |
 |---|---|---|---|
-| Trigger | `Every 12 Hours` | `scheduleTrigger` | Fires every 12 hours (`:05` past the hour) for zero-touch automated discovery |
+| Trigger | `Every 1 Hour` | `scheduleTrigger` | Fires every 1 hour (`:05` past the hour, `Asia/Manila`) for near-real-time discovery |
 | Trigger | `Run Manually` | `manualTrigger` | Supports on-demand ad-hoc sweeps |
-| Context | `Prepare Run Context` | `set` | Initializes run timestamp context and fans out to **8 parallel ingestion branches** |
+| Context | `Prepare Run Context` | `set` | Initializes run timestamp context and fans out to **11 parallel ingestion branches** |
 | Source 1 | `Fetch n8n Community Jobs` | `httpRequest` | Polls Discourse JSON (`https://community.n8n.io/c/jobs.json`), skipping pinned/guideline threads |
 | Source 2 | `Fetch Remotive Jobs` | `httpRequest` | Polls `https://remotive.com/api/remote-jobs` REST API |
 | Source 3 | `Fetch We Work Remotely RSS` | `rssFeedRead` | Reads `https://weworkremotely.com/remote-jobs.rss` XML feed |
@@ -16,10 +16,14 @@
 | Source 5 | `Fetch Jobicy n8n Jobs` | `httpRequest` | Polls Jobicy API v2 (`tag=n8n&count=50`) |
 | Source 6 | `Fetch Jobicy Automation Jobs` | `httpRequest` | Polls Jobicy API v2 (`tag=automation&count=50`) |
 | Source 7 | `Fetch Himalayas Jobs` | `httpRequest` | Polls `https://himalayas.app/jobs/api?limit=50` |
-| Source 8a | `Build Mainstream & Niche Queries` | `code` | Packs **13+ mainstream & niche boards** into **4 site-scoped Boolean Google queries** (`tbs: "qdr:w"`, `num: 10`) |
-| Source 8b | `Search Mainstream Boards (Serper)` | `httpRequest` | Executes the 4 Serper POST searches (`4` credits/run total) with `onError: continueRegularOutput` so free branches keep running if credits reach `0` |
-| Fan-in | `Merge All Sources` | `merge` | Consolidates all 8 upstream ingestion streams (`numberInputs: 8`) |
-| Scoring | `Normalize & Score Portfolio Fit` | `code` | Strips HTML, canonicalizes URLs (stripping `utm_*`, `ref`, `trk`, `trackingId`), scores `0–100` deterministically, checks PH/Worldwide geo-eligibility, and drops noise (`< 25` or missing core/specialty match) |
+| Source 8 | `Fetch Working Nomads Jobs` | `httpRequest` | Polls `https://www.workingnomads.com/api/exposed_jobs/` JSON API |
+| Source 9 | `Fetch AI-Jobs.net RSS` | `rssFeedRead` | Reads `https://ai-jobs.net/feed/` XML feed |
+| Source 10 | `Fetch NoDesk Remote Jobs RSS` | `rssFeedRead` | Reads `https://nodesk.co/remote-jobs/index.xml` XML feed |
+| Sub-Merge | `Merge Extra Feeds` | `merge` | Combines `AI-Jobs.net` + `NoDesk` RSS streams (`numberInputs: 2`) into `Merge All Sources` input 10 |
+| Source 11a | `Build Mainstream & Niche Queries` | `code` | Packs **35+ PH-friendly & global remote job boards and ATS portals** into **10 site-scoped Boolean queries** (`tbs: "qdr:w"`, `num: 10`) |
+| Source 11b | `Search Mainstream Boards (SerpKit)` | `httpRequest` | Executes the 10 SerpKit POST searches (`http://127.0.0.1:8787/search`, `3500 ms` batch interval) routed to local SearXNG with SQLite caching and `onError: continueRegularOutput` |
+| Fan-in | `Merge All Sources` | `merge` | Consolidates all 10 input slots (`numberInputs: 10`, covering all 11 upstream branches) |
+| Scoring | `Normalize & Score Portfolio Fit` | `code` | Strips HTML, skips generic `n8n.io`/directory pages, canonicalizes URLs (`utm_*`, `ref`, `source`, `trk`, `trackingId`), scores `0–100` deterministically, checks PH/Worldwide geo-eligibility, and drops noise (`< 25` or missing core/specialty match) |
 | Dedupe | `Check New Job Listings` | `dataTable` | `rowNotExists` check on `job_key` against `Portfolio_Job_Listings` |
 | Persist | `Save New Jobs to Data Table` | `dataTable` | Upserts newly discovered roles into `Portfolio_Job_Listings` |
 | Digest | `Build Job Digest Email` | `code` | Escapes HTML safely and builds a two-section digest separating **PH / Worldwide Eligible** matches from **Region-Restricted** roles |
@@ -36,6 +40,7 @@ Unlike LLM-scored job scrapers that burn tokens on every listing (including irre
 
 ### Core Domain Rules (`+20` to `+30` pts each)
 - `n8n` (`\bn8n\b`) → **`+30`**
+- `ai automation specialist` / `automation specialist` → **`+20`**
 - `ai agent` / `agentic` → **`+25`**
 - `ai automation` → **`+25`**
 - `workflow automation` / `ai workflow` → **`+20`**
@@ -59,12 +64,12 @@ Unlike LLM-scored job scrapers that burn tokens on every listing (including irre
 - `javascript` / `typescript` → **`+5`**
 
 ### Modifiers, Noise Penalties & Geo-Eligibility
-- **Title Match Bonus (`+15`):** Awarded when `n8n`, `automation`, `ai agent`, `agentic`, `workflow`, `ai engineer`, `chatbot`, or `voice ai` appears directly in the job title.
+- **Title Match Bonus (`+15`):** Awarded when `n8n`, `automation`, `ai agent`, `agentic`, `workflow`, `ai engineer`, `chatbot`, `voice ai`, or `specialist` appears alongside AI/automation keywords in the job title.
 - **Unrelated Boilerplate Penalty (`-45`):** Penalizes generic staffing boilerplate (e.g., `Lemon.io` non-AI listings) and unrelated roles (`Swift`, `Magento`, `.NET`, `Rails`, `iOS`, `Android`, `Accounting`, `Nurse`, `Recruiter`) that mention "automation" only in company footers.
 - **Philippines / Worldwide / APAC Geo Check:**
-  - Explicit `Worldwide`, `Anywhere`, `Global`, `Philippines`, `APAC`, `Asia`, `Any time zone`, or `Manila` → **`+15`** (`geo_eligible = true`)
+  - Explicit `Worldwide`, `Anywhere`, `Global`, `Philippines`, `APAC`, `Asia`, `Any time zone`, `Manila`, `Cebu`, or PH-dedicated boards (`ph.linkedin.com`, `ph.indeed.com`, `ph.jobstreet.com`, `onlinejobs.ph`, `kalibrr.com`, `bossjob.ph`, `virtualstaff.ph`, `glints.com/ph`) → **`+15`** (`geo_eligible = true`)
   - Neutral `Remote` without country lock → **`+5`** (`geo_eligible = true`)
-  - Strict single-region lock (`US only`, `UK only`, `Canada only`, `EU only`, `LATAM only`, etc.) without global/PH override → **`-35`** (`geo_eligible = false`)
+  - Strict single-region lock (`US only`, `UK only`, `Canada only`, `EU only`, `LATAM only`, country-locked subdomains such as `in.indeed.com`, `in.linkedin.com`, `uk.indeed.com`, etc.) without global/PH override → **`-35`** (`geo_eligible = false`)
 - **Minimum Gate:** Requires at least one Core/Specialty match and `finalScore >= 25` (clamped `0–100`), sorted with `geo_eligible` first, then `fit_score` descending.
 
 ### Deterministic Resume Variant Router (`Map Job for Google Sheet`)
@@ -80,7 +85,7 @@ Unlike LLM-scored job scrapers that burn tokens on every listing (including irre
 | Column | Type | Role |
 |---|---|---|
 | `job_key` | `string` | Primary deduplication key (tracking-stripped canonical URL or `source:title:company` fallback) |
-| `source` | `string` | Originating board (`n8n Community`, `Remotive`, `LinkedIn`, `OnlineJobs.ph`, etc.) |
+| `source` | `string` | Originating board (`n8n Community`, `OnlineJobs.ph`, `JobStreet PH`, `LinkedIn`, `Greenhouse ATS`, etc.) |
 | `title` | `string` | Cleaned job title |
 | `company` | `string` | Hiring company or board poster |
 | `location` | `string` | Normalized location / region text |

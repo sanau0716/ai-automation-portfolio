@@ -178,14 +178,14 @@ Sanitized exports and the full E2E verification ledger live under [projects/zero
 
 ---
 
-## Focused addition — November 30, 2026 (Portfolio & Mainstream Job Listings Tracker)
+## Focused addition — November 30, 2026 & December 7, 2026 Upgrade (Portfolio & Mainstream Job Listings Tracker + SerpKit)
 
-On November 30, 2026, the active **Portfolio & Mainstream Job Listings Tracker** (`Oap0mrahoMWyDCtN`, created Nov 23, 2026) was audited against its 14-column n8n Data Table (`Portfolio_Job_Listings` / `MvDJBoceQAwAEGB7`) and added to the public portfolio:
+On November 30, 2026, the active **Portfolio & Mainstream Job Listings Tracker** (`Oap0mrahoMWyDCtN`, created Nov 23, 2026) was audited against its 14-column n8n Data Table (`Portfolio_Job_Listings` / `MvDJBoceQAwAEGB7`) and added to the public portfolio. On December 7, 2026, it was upgraded to **25 nodes**, switched to an **hourly schedule**, expanded with **Working Nomads API**, **AI-Jobs.net RSS**, **NoDesk RSS**, and **35+ PH-friendly & remote job boards / ATS portals**, and migrated off Serper.dev onto the self-hosted **SerpKit + local SearXNG** meta-router (`0` commercial SERP credits):
 
-| Workflow | Nodes | Nov 23–30 verification evidence | Key boundary |
+| Workflow | Nodes | Verification evidence | Key boundary |
 |---|---:|---|---|
-| Portfolio & Mainstream Job Listings Tracker (`Oap0mrahoMWyDCtN`) | 21 | `7 / 7` passing executions (`#1447`, `#1448`, `#1459` manual + `#1546`, `#1755`, `#1927`, `#2381` 12h scheduled); `238` deduplicated rows persisted across `12+` job boards; `0` LLM tokens (`4` Serper credits/run with `continueRegularOutput` fallback) | Active personal job-discovery pipeline; published graph and current draft have identical 21-node topology and logic (minor UI default-key serialization diff only); does not auto-submit applications |
+| Portfolio & Mainstream Job Listings Tracker (`Oap0mrahoMWyDCtN`) | 25 | Nov 23–30 baseline: `7 / 7` passing executions (`#1447`, `#1448`, `#1459`, `#1546`, `#1755`, `#1927`, `#2381`), `238` deduplicated rows; Dec 7 upgrade: `0` validation warnings on publish (`27aab5e8-6e59-41b7-9c98-75c7bfbd1f62`), `0` LLM/Serper tokens, verified live SerpKit (`:8787`) + SearXNG (`:8888`) queries & `20/20` SerpKit `pytest` checks | Active personal job-discovery pipeline; published graph matches current draft (`25` nodes); does not auto-submit applications |
 
-Sanitized workflow JSON, scoring rubric documentation, and SVG/PNG architecture visuals live under [projects/portfolio-job-listings-tracker](projects/portfolio-job-listings-tracker).
+Sanitized workflow JSON, scoring rubric documentation, and visuals live under [projects/portfolio-job-listings-tracker](projects/portfolio-job-listings-tracker), alongside the [SerpKit case study](projects/serpkit).
 
 [← Portfolio home](README.md) · [Visual proof gallery](VISUAL_PROOFS.md)
