@@ -19,8 +19,8 @@ I design and build AI-powered business systems that connect language models, wor
 
 | Evidence snapshot | Verified position |
 |---|---|
-| Featured systems | 7 documented end-to-end systems (including the 21-node Portfolio & Mainstream Job Listings Tracker added Nov 30, 2026, the 5-workflow Zero-Leak Executive Guardrail Suite added Nov 24, 2026, and the 8-workflow SaaS CRM Suite added Nov 23, 2026) |
-| Execution history | **92 successful records** across 4 core workflows (Nov 1–21, 2026) + **17 passing runs** across SaaS CRM Suite (Nov 23) + **18 verified E2E scenarios** across Zero-Leak Suite (Nov 24) + **7/7 passing runs & 238 deduplicated listings** in Job Listings Tracker (Nov 23–30) |
+| Featured systems | 8 documented end-to-end systems (including the MIT Open-Core SerpKit AI Search Meta-Router added Dec 7, 2026, the 25-node hourly Portfolio & Mainstream Job Listings Tracker upgraded Dec 7, 2026, the 5-workflow Zero-Leak Executive Guardrail Suite added Nov 24, 2026, and the 8-workflow SaaS CRM Suite added Nov 23, 2026) |
+| Execution history | **92 successful records** across 4 core workflows (Nov 1–21, 2026) + **17 passing runs** across SaaS CRM Suite (Nov 23) + **18 verified E2E scenarios** across Zero-Leak Suite (Nov 24) + **7/7 baseline runs & 238 deduplicated listings** in Job Listings Tracker (Nov 23–30, upgraded Dec 7) + **20/20 passing pytest checks** in SerpKit (Dec 7) |
 | Workflow inventory | 36 workflows audited on November 20, 2026; expanded to 60 workflows by November 30, 2026 |
 | Inventory state | 12 active · 24 inactive at the Nov 20 audit (+8 SaaS CRM workflows active Nov 23, +5 Zero-Leak workflows active Nov 24) |
 | Engineering focus | AI orchestration, workflow design, API integration, business rules, persistence, and reliability |
@@ -116,16 +116,28 @@ A 5-workflow (`118`-node) failure-resilient inquiry and approval suite engineere
 
 ### 7. [Portfolio & Mainstream Job Listings Tracker](projects/portfolio-job-listings-tracker)
 
-**Multi-source aggregation · Deterministic scoring · Zero-LLM-token automation**
+**Multi-source aggregation · Deterministic scoring · Zero-token-limit search**
 
-An active 21-node remote job discovery and scoring pipeline running every 12 hours across **8 parallel ingestion branches** (`7` free direct JSON/RSS APIs—n8n Community, Remotive, We Work Remotely, RemoteOK, Jobicy, Himalayas—plus `1` grouped Serper Google Search branch covering LinkedIn, Indeed, OnlineJobs.ph, Dynamite Jobs, Wellfound, Working Nomads, and 7+ curated boards in just `4` queries/run). Listings are stripped of tracking parameters, scored `0–100` in deterministic ES6+ JavaScript against core n8n/AI/Voice/API skills with Philippines/Worldwide geo-eligibility filtering, deduplicated via `rowNotExists` in a 14-column n8n Data Table (`Portfolio_Job_Listings`), mapped to a recommended resume variant in Google Sheets, and delivered in an XSS-escaped HTML SMTP digest.
+An active 25-node remote job discovery and scoring pipeline running every 1 hour across **11 parallel ingestion branches** (`10` free direct JSON/RSS APIs—n8n Community, Remotive, We Work Remotely, RemoteOK, Jobicy, Himalayas, Working Nomads, AI-Jobs.net, NoDesk—plus `1` grouped SerpKit + local SearXNG search branch sweeping **35+ PH-friendly and global remote boards & ATS portals** in `10` queries/run). Listings are stripped of tracking parameters, scored `0–100` in deterministic ES6+ JavaScript against AI Automation Specialist / n8n / Voice / API skills with Philippines/Worldwide geo-eligibility filtering, deduplicated via `rowNotExists` in a 14-column n8n Data Table (`Portfolio_Job_Listings`), mapped to a recommended resume variant in Google Sheets, and delivered in an XSS-escaped HTML SMTP digest.
 
-- **7 / 7 passing execution records (`0` errors)** from November 23–30, 2026 (`3` manual verification runs + `4` scheduled 12-hour runs) and **238 deduplicated job listings** persisted across `12+` distinct boards.
-- **0 AI/LLM tokens consumed**; fault-tolerant `onError: continueRegularOutput` ensures the 7 free API/RSS streams continue uninterrupted if Serper starter credits reach `0`.
+- **7 / 7 baseline passing records (`0` errors)** from November 23–30, 2026 and **238 deduplicated job listings** persisted across `12+` boards; upgraded December 7, 2026 to 25 nodes, hourly trigger, Working Nomads + AI-Jobs.net + NoDesk direct feeds, and zero-credit-limit **SerpKit + SearXNG** search.
+- **0 AI/LLM tokens and 0 commercial SERP credits consumed**; `onError: continueRegularOutput` ensures all 10 free API/RSS streams continue uninterrupted.
 
 **Stage:** Active personal job-intelligence workflow on the developer's self-hosted n8n instance; does not auto-submit applications or scrape behind login walls.
 
-[Technical case study](projects/portfolio-job-listings-tracker) · [Architecture & tech visual (SVG)](projects/portfolio-job-listings-tracker/assets/workflow-overview.svg) · [High-res showcase (PNG)](projects/portfolio-job-listings-tracker/assets/architecture-showcase.png)
+[Technical case study](projects/portfolio-job-listings-tracker) · [SerpKit Meta-Router](projects/serpkit) · [Architecture & tech visual (SVG)](projects/portfolio-job-listings-tracker/assets/workflow-overview.svg) · [High-res showcase (PNG)](projects/portfolio-job-listings-tracker/assets/architecture-showcase.png)
+
+### 8. [SerpKit — Open-Source Serper-Compatible AI Search Meta-Router](projects/serpkit)
+
+**Developer tooling · Open-Core Python / FastAPI · MCP 2.x Server**
+
+An MIT-licensed, Serper.dev-compatible search meta-router and SSRF-protected webpage-to-Markdown scraper built in Python (`FastAPI`, `Pydantic`, `httpx`, `BeautifulSoup4`, `SQLite`, `Typer`, `Rich`, `MCPServer`). Routes across `SearXNG`, `Brave Search`, `Tavily`, `Google Custom Search`, `Serper` passthrough, and `DuckDuckGo` fallback with SQLite TTL caching, hashed API keys, circuit-breaker failover, a built-in Web Playground & Key Dashboard, Python SDK, CLI, and MCP server—with `serpkit.plugins` extension points for commercial Pro modules.
+
+- **20 / 20 passing `pytest` checks** (Dec 7, 2026) and live production integration powering `Portfolio & Mainstream Job Listings Tracker` on `:8787` via local WSL2 SearXNG (`:8888`).
+
+**Stage:** Active local MIT developer tool; commercial Pro features (`batch > 5`, stealth proxy browser scraping, Redis/Postgres storage) are cleanly separated behind `serpkit.plugins` interfaces.
+
+[Technical case study](projects/serpkit)
 
 ---
 

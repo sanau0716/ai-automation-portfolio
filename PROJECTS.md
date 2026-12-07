@@ -80,15 +80,27 @@ A 5-workflow (`118`-node) revenue protection and executive approval suite built 
 
 ### 7. Portfolio & Mainstream Job Listings Tracker
 
-[**Technical case study**](projects/portfolio-job-listings-tracker) · [**Architecture & tech visual (SVG)**](projects/portfolio-job-listings-tracker/assets/workflow-overview.svg) · [**High-res showcase (PNG)**](projects/portfolio-job-listings-tracker/assets/architecture-showcase.png)
+[**Technical case study**](projects/portfolio-job-listings-tracker) · [**SerpKit Meta-Router**](projects/serpkit) · [**Architecture & tech visual (SVG)**](projects/portfolio-job-listings-tracker/assets/workflow-overview.svg) · [**High-res showcase (PNG)**](projects/portfolio-job-listings-tracker/assets/architecture-showcase.png)
 
-An active 21-node multi-source remote job discovery and scoring pipeline running every 12 hours across 8 parallel ingestion streams (`7` free direct JSON/RSS APIs—n8n Community, Remotive, We Work Remotely, RemoteOK, Jobicy `n8n` & `automation`, Himalayas—plus `1` grouped Serper Google Search branch covering LinkedIn, Indeed, OnlineJobs.ph, Dynamite Jobs, Wellfound, Working Nomads, and 7+ curated boards in 4 site-scoped Boolean queries). Strips HTML and tracking query params (`utm_*`, `ref`, `trk`), evaluates deterministic `0–100` portfolio fit scores and Philippines/Worldwide geo-eligibility at `0` LLM token cost, enforces idempotency via `rowNotExists` in a 14-column n8n Data Table (`Portfolio_Job_Listings`), assigns a recommended resume variant in Google Sheets, and sends an XSS-escaped HTML SMTP digest.
+An active 25-node multi-source remote job discovery and scoring pipeline running every 1 hour across 11 parallel ingestion branches (`10` free direct JSON/RSS APIs—n8n Community, Remotive, We Work Remotely, RemoteOK, Jobicy `n8n` & `automation`, Himalayas, Working Nomads, AI-Jobs.net, and NoDesk—plus `1` grouped SerpKit + local SearXNG search branch sweeping 35+ PH-friendly and global remote job boards & ATS portals including LinkedIn PH, OnlineJobs.ph, JobStreet PH, Kalibrr, Bossjob PH, VirtualStaff.ph, Indeed PH, Wellfound, Dynamite Jobs, Greenhouse, Ashby, and Lever). Strips HTML, product/directory URLs, and tracking query params (`utm_*`, `ref`, `trk`), evaluates deterministic `0–100` portfolio fit scores and Philippines/Worldwide geo-eligibility at `0` LLM token cost, enforces idempotency via `rowNotExists` in a 14-column n8n Data Table (`Portfolio_Job_Listings`), assigns a recommended resume variant in Google Sheets, and sends an XSS-escaped HTML SMTP digest.
 
-**Stack:** n8n · JavaScript (ES6+ Code Nodes) · n8n Data Tables · REST JSON & XML RSS APIs · Serper.dev Search API · Google Sheets OAuth2 · Purelymail SMTP.
+**Stack:** n8n · JavaScript (ES6+ Code Nodes) · SerpKit + SearXNG · n8n Data Tables · REST JSON & XML RSS APIs · Google Sheets OAuth2 · Purelymail SMTP.
 
-**Evidence snapshot (November 23–30, 2026):** Active 21-node workflow recorded `7 / 7` successful runs (`0` errors: `#1447`, `#1448`, `#1459` manual runs on Nov 23 + `#1546`, `#1755`, `#1927`, `#2381` scheduled 12-hour runs through Nov 30) and persisted **238 deduplicated job listings** across `12+` distinct boards. `Search Mainstream Boards (Serper)` uses `onError: continueRegularOutput` so all 7 free feeds continue uninterrupted if Serper credits reach `0`.
+**Evidence snapshot (November 23–December 7, 2026):** Baseline 21-node workflow recorded `7 / 7` successful runs (`0` errors: `#1447`, `#1448`, `#1459`, `#1546`, `#1755`, `#1927`, `#2381`) and persisted **238 deduplicated job listings** across `12+` boards. On December 7, 2026, it was upgraded to 25 nodes on an hourly trigger, wired to local **SerpKit (`:8787`) + SearXNG (`:8888`)** with `0` Serper credit limits, and expanded to 10 direct feeds + 35+ boards/ATS portals with `0` validation warnings.
 
 **Stage and limits:** Operational personal job-discovery pipeline on the developer's self-hosted n8n instance; does not auto-submit applications or scrape behind login walls. Supersedes the earlier inactive JobSpy/Airtable prototype under [`autonomous-job-sourcing`](projects/autonomous-job-sourcing) for live job tracking.
+
+### 8. SerpKit — Open-Source Serper-Compatible AI Search Meta-Router
+
+[**Technical case study**](projects/serpkit)
+
+An MIT-licensed, Serper.dev-compatible search meta-router, SSRF-safe HTML-to-Markdown `/scrape` API, Web Playground & API Key Dashboard, Typer CLI, Python SDK, and MCP 2.x server (`MCPServer`), designed with an Open-Core `serpkit.plugins` boundary for commercial Pro extensions. Routes across `SearXNG`, `Brave Search`, `Tavily`, `Google Custom Search`, `Serper` passthrough, and `DuckDuckGo` fallback with SQLite TTL caching, SHA-256 hashed API keys, per-key RPM/credit limits, and circuit-breaker failover.
+
+**Stack:** Python 3.12 · FastAPI · Pydantic v2 · httpx · BeautifulSoup4 · SQLite · Typer · Rich · MCP 2.x · SearXNG.
+
+**Evidence snapshot (December 7, 2026):** **20 / 20** `pytest` unit & integration tests passing (mocked upstream HTTP transport) across API parity, batch limits, auth/key lifecycle, cache/TTL, failover, SSRF blocking, embedded SDK, and MCP tool registration; verified live on `:8787` backed by local WSL2 SearXNG (`:8888`) powering `Portfolio & Mainstream Job Listings Tracker`.
+
+**Stage and limits:** Active local MIT developer runtime powering the developer's n8n job tracker; Pro capabilities (`batch > 5`, stealth proxy browser pools, Postgres/Redis) are defined as external `serpkit.plugins` extension interfaces.
 
 ---
 
